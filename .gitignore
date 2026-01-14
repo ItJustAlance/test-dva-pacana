@@ -1,0 +1,15 @@
+node_modules
+*.log*
+.nuxt
+.nitro
+.cache
+.output
+.env
+.DS_Store
+.vscode
+.idea
+package-lock.json
+pnpm-lock.yaml
+package.json
+.prettierrc.json
+.eslintrc.cjs
