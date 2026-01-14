@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { TItem } from "@/types/types.ts";
+import {TItem} from "@/types/types.ts";
 
 const props = defineProps<{
 	list: TItem[],
@@ -9,14 +9,14 @@ const props = defineProps<{
 </script>
 
 <template>
-<div class="selected-user-thing">
-	<div v-for="item in list" :key="item.id" class="user-thing-box">
-	{{ item.name }}
+	<div class="selected-user-thing">
+		<div v-for="item in list" :key="item.id" class="user-thing-box">
+			{{ item.name }}
+		</div>
+		<div class="selected-user-thing__total">
+			selected {{ list.length }} / {{ total }}
+		</div>
 	</div>
-	<div class="selected-user-thing__total">
-		selected {{ list.length }} / {{ total }}
-	</div>
-</div>
 </template>
 
 <style scoped>

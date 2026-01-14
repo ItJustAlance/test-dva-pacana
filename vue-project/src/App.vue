@@ -79,69 +79,73 @@ const thingChangesList = ref([
 ])
 
 const selectedUserItems = computed(() => thingUserList.value.filter(el => selectedUserIds.value.includes(el.id)))
-
-
 </script>
 
 <template>
-  <div class="container">
+	<div class="container">
 		<div class="row-top">
 			<div class="col-selected-user">
-				<selected-user-things :list="selectedUserItems" :total="thingUserList.length" />
+				<selected-user-things :list="selectedUserItems" :total="thingUserList.length"/>
 			</div>
 			<div class="col-selected-change">
 				<div v-if="selectedThingChangeItem" class="col-selected-change__item">
-						{{ selectedThingChangeItem?.name }}
+					{{ selectedThingChangeItem?.name }}
 				</div>
 			</div>
 		</div>
 		<div class="content">
 			<div class="col-user">
-				<thing-user :list="thingUserList" v-model:selectedIds="selectedUserIds" />
+				<thing-user :list="thingUserList" v-model:selectedIds="selectedUserIds"/>
 			</div>
 			<div class="col-change">
-				<thing-changes :list="thingChangesList" v-model:selectedChange="selectedThingChangeItem" />
+				<thing-changes :list="thingChangesList" v-model:selectedChange="selectedThingChangeItem"/>
 			</div>
 		</div>
 	</div>
 </template>
 
 <style scoped>
-	.container {
-		width: 100%;
-		max-width: 1440px;
-		margin: 0 auto;
-	}
-	.col-selected-user {
-		border: 1px solid #000;
-		padding: 10px;
-		flex: 0 0 auto;
-		max-width: calc(50% - 10px);
-	}
-	.col-selected-change {
-		border: 1px solid #000;
-		padding: 10px;
-		flex: 0 0 40%;
-		margin-left: auto;
-	}
-	.row-top {
-		display: flex;
-		width: 100%;
-		margin-bottom: 20px;
-	}
-	.content {
-		display: flex;
-		width: 100%;
-		gap: 20px
-	}
-	.col-user {
-		border: 1px solid #000;
-		padding: 10px;
-		flex: 0 0 calc(50% - 10px);
-	}
-	.col-change {
-		border: 1px solid #000;
-		padding: 10px;
-		flex: 0 0 calc(50% - 10px);
-	}
+.container {
+	width: 100%;
+	max-width: 1440px;
+	margin: 0 auto;
+}
+
+.col-selected-user {
+	border: 1px solid #000;
+	padding: 10px;
+	flex: 0 0 auto;
+	max-width: calc(50% - 10px);
+}
+
+.col-selected-change {
+	border: 1px solid #000;
+	padding: 10px;
+	flex: 0 0 40%;
+	margin-left: auto;
+}
+
+.row-top {
+	display: flex;
+	width: 100%;
+	margin-bottom: 20px;
+}
+
+.content {
+	display: flex;
+	width: 100%;
+	gap: 20px
+}
+
+.col-user {
+	border: 1px solid #000;
+	padding: 10px;
+	flex: 0 0 calc(50% - 10px);
+}
+
+.col-change {
+	border: 1px solid #000;
+	padding: 10px;
+	flex: 0 0 calc(50% - 10px);
+}
 </style>

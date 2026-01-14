@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import {ref,  watch} from "vue";
-import type { TId, TItem } from '@/types/types';
+import {ref, watch} from "vue";
+import type {TId, TItem} from '@/types/types';
 
 const props = defineProps<{
-	list: TItem[]
-	selectedChange?: object
+	list: TItem[],
+	selectedChange?: TItem | null
 }>()
 
 const emit = defineEmits(['update:selectedChange'])
@@ -16,17 +16,15 @@ watch(
 		(newVal) => {
 			selectedItem.value = newVal ?? null
 		},
-		{ immediate: true }
+		{immediate: true}
 )
 
 const toggleSelected = (item: TItem) => {
-	console.log('selectedItem', selectedItem.value)
-	if(selectedItem.value?.id === item.id){
+	if (selectedItem.value?.id === item.id) {
 		emit('update:selectedChange', null)
 	} else {
 		emit('update:selectedChange', item)
 	}
-	
 }
 
 const isSelected = (id: TId) => selectedItem.value?.id === id
@@ -49,11 +47,13 @@ const isSelected = (id: TId) => selectedItem.value?.id === id
 	flex-wrap: wrap;
 	gap: 20px;
 }
+
 .thing-change__item {
 	border: 1px solid #2c3e50;
 	padding: 10px;
 	cursor: pointer;
 }
+
 .thing-change__item.--selected {
 	background: #e3ffd6;
 }
